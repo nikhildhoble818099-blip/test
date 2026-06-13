@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cyber Dork Automation Cheat Sheet</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+input { width: 100%; padding: 10px; margin-bottom: 20px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 8px; }
+button { padding: 5px 10px; }
+</style>
+</head>
+<body>
+<h1>Google Dorks Automation Cheat Sheet</h1>
+<p>For learning, OSINT, and authorized security testing only.</p>
+<input type="text" id="search" placeholder="Search dork..." onkeyup="filterTable()">
+<table id="dorks">
+<tr><th>Dork</th><th>Meaning</th><th>Example</th><th>Copy</th></tr>
+<tr><td>site:</td><td>Search specific website</td><td>site:example.com</td><td><button onclick="copyText('site:example.com')">Copy</button></td></tr>
+<tr><td>filetype:</td><td>Find files</td><td>site:example.com filetype:pdf</td><td><button onclick="copyText('site:example.com filetype:pdf')">Copy</button></td></tr>
+<tr><td>inurl:</td><td>Find URLs</td><td>site:example.com inurl:login</td><td><button onclick="copyText('site:example.com inurl:login')">Copy</button></td></tr>
+<tr><td>intitle:</td><td>Find titles</td><td>site:example.com intitle:admin</td><td><button onclick="copyText('site:example.com intitle:admin')">Copy</button></td></tr>
+<tr><td>intext:</td><td>Find text</td><td>site:example.com intext:policy</td><td><button onclick="copyText('site:example.com intext:policy')">Copy</button></td></tr>
+</table>
+<script>
+function copyText(text){ navigator.clipboard.writeText(text); alert('Copied: '+text); }
+function filterTable(){
+ let input=document.getElementById('search').value.toLowerCase();
+ let rows=document.getElementById('dorks').rows;
+ for(let i=1;i<rows.length;i++){
+  rows[i].style.display = rows[i].innerText.toLowerCase().includes(input)?'':'none';
+ }
+}
+</script>
+</body>
+</html>
